@@ -14,7 +14,7 @@ from setuptools import setup, find_packages
 
 PACKAGE_NAME = "azure-keyvault-administration"
 PACKAGE_PPRINT_NAME = "Key Vault Administration"
-PACKAGE_NAMESPACE = "azure.keyvault.administration._generated"
+PACKAGE_NAMESPACE = "azure.keyvault.administration"
 
 # a.b.c => a/b/c
 package_folder_path = PACKAGE_NAMESPACE.replace(".", "/")
@@ -57,13 +57,9 @@ setup(
             # Exclude packages that will be covered by PEP420 or nspkg
             "azure",
             "azure.keyvault",
-            "azure.keyvault.administration",
         ]
     ),
     include_package_data=True,
-    package_data={
-        "azure.keyvault.administration._generated": ["py.typed"],
-    },
     install_requires=[
         "isodate>=0.6.1",
         "azure-core>=1.37.0",
